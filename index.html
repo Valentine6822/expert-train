@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car</title>
+    <style>
+        html, body {
+            height: 100%;
+        }
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #a9def5;
+        }
+        body::before {
+            content: "";
+            position: absolute;
+            top: 60px;
+            right: 80px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ffd93b;
+        }
+        body::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 120px;
+            background:
+                repeating-linear-gradient(90deg, #ffffff 0 40px, transparent 40px 80px) center / 100% 6px no-repeat,
+                #4a4a4a;
+        }
+        .car {
+            position: absolute;
+            left: 0;
+            bottom: 138px;
+            width: 200px;
+            height: 52px;
+            background: #e74c3c;
+            border-radius: 10px 22px 6px 6px;
+            animation: drive 2.6s ease-out forwards;
+        }
+        .car::before {
+            content: "";
+            position: absolute;
+            left: 50px;
+            bottom: 100%;
+            width: 100px;
+            height: 32px;
+            border-radius: 12px 12px 0 0;
+            background: linear-gradient(90deg, #cfe8ff 0 45%, #e74c3c 45% 55%, #cfe8ff 55% 100%);
+        }
+        .car::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -18px;
+            width: 100%;
+            height: 38px;
+            background:
+                radial-gradient(circle at 48px 19px, #999 0 7px, #1c1c1c 8px 19px, transparent 20px),
+                radial-gradient(circle at 152px 19px, #999 0 7px, #1c1c1c 8px 19px, transparent 20px);
+            background-repeat: no-repeat;
+        }
+        @keyframes drive {
+            from {
+                transform: translateX(-220px);
+            }
+            to {
+                transform: translateX(calc(100vw - 250px));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="car"></div>
+</body>
+</html>
